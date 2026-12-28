@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="药链闯关：从靶点发现到上市后药物警戒的制药产业链经营决策游戏。7 大关卡、15 次抉择、3 种难度、8 项公司指标、8 条隐藏支线与 20 种结局，在真实取舍中理解一粒新药的诞生。">
+  <meta name="theme-color" content="#f3eee2">
+  <meta name="color-scheme" content="light">
+  <title>一粒药的远征｜药链闯关</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <!-- 图标库：全部内联，离线可用 -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <circle cx="12" cy="12" r="4.6"></circle>
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+    </symbol>
+    <symbol id="icon-molecule" viewBox="0 0 24 24">
+      <path d="M6.2 7.2 12 4l5.8 3.2v6.4L12 16.8l-5.8-3.2Z"></path>
+      <path d="M6.2 7.2 3 5.4M17.8 7.2 21 5.4M6.2 13.6 3 15.6M17.8 13.6 21 15.6M12 16.8V21"></path>
+      <circle cx="12" cy="10.4" r="1.7"></circle>
+    </symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24">
+      <path d="M9 3h6M10 3v6L5 19a1.4 1.4 0 0 0 1.2 2h11.6A1.4 1.4 0 0 0 19 19L14 9V3"></path>
+      <path d="M7.3 15h9.4M11 12.5h.01M13.2 13.7h.01M10 17.1h.01"></path>
+    </symbol>
+    <symbol id="icon-pulse" viewBox="0 0 24 24">
+      <path d="M2.8 12.3h4l2.2-5.4 4.2 10.4 2-5h5.9"></path>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M6.3 3h7.5l4 4v14H6.3Z"></path>
+      <path d="M13.8 3v4.1h4M9.2 14.2l2 2 4-4.2"></path>
+    </symbol>
+    <symbol id="icon-pill" viewBox="0 0 24 24">
+      <path d="m9.5 4.4 10.1 10.1a4.4 4.4 0 0 1-6.2 6.2L3.3 10.6a4.4 4.4 0 0 1 6.2-6.2Z"></path>
+      <path d="m7.4 7.4 9.1 9.1"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Z"></path>
+      <path d="m8.7 11.8 2.2 2.2 4.3-4.5"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13.2 6.2 19 12l-5.8 5.8"></path>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 5.2 7 6.8-7 6.8"></path>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 10.8v5.4M12 7.6h.01"></path>
+    </symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M4 9.4h3.3L12 5.5v13l-4.7-3.9H4Z"></path>
+      <path d="M15.5 9a4.3 4.3 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.4 4.4 4.3L19 6.8"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6"></circle>
+      <path d="M12 7.4v5l3.2 1.9"></path>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.8c.6 5.3 2.4 7.2 7.8 7.8-5.4.6-7.2 2.5-7.8 7.8-.6-5.3-2.4-7.2-7.8-7.8 5.4-.6 7.2-2.5 7.8-7.8Z"></path>
+      <path d="M19 16.4c.2 1.9.9 2.6 2.8 2.8-1.9.2-2.6.9-2.8 2.8-.2-1.9-.9-2.6-2.8-2.8 1.9-.2 2.6-.9 2.8-2.8Z"></path>
+    </symbol>
+    <symbol id="icon-talent" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2"></circle>
+      <path d="M3.5 20v-1.7a5.5 5.5 0 0 1 11 0V20"></path>
+      <path d="M16 5.2a3.2 3.2 0 0 1 0 6.2M17.5 14.7a5.5 5.5 0 0 1 3 4.9V20"></path>
+    </symbol>
+    <symbol id="icon-expectation" viewBox="0 0 24 24">
+      <path d="m4 10 10-4v12L4 14Z"></path>
+      <path d="M4 10v4M14 10a2.5 2.5 0 0 1 0 5M17 7.5a6 6 0 0 1 0 9"></path>
+    </symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M10 12v2h4v-2"></path>
+    </symbol>
+    <symbol id="icon-branch" viewBox="0 0 24 24">
+      <path d="M6 5v14M6 10h5.5a4 4 0 0 0 4-4V5M6 15h6a4 4 0 0 1 4 4v0"></path>
+      <circle cx="6" cy="4" r="1.7"></circle>
+      <circle cx="6" cy="20" r="1.7"></circle>
+      <circle cx="17" cy="5" r="1.7"></circle>
+      <circle cx="17" cy="19" r="1.7"></circle>
+    </symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" id="brand-link" aria-label="药链闯关，返回首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" class="brand-glyph">
+          <g transform="rotate(-38 22 22)" fill="none" stroke="currentColor" stroke-width="2.7">
+            <rect x="8.5" y="15.3" width="27" height="13.4" rx="6.7"></rect>
+            <path d="M22 15.3v13.4"></path>
+          </g>
+          <circle cx="30.5" cy="12" r="2" fill="#ef6b4e"></circle>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>药链闯关</strong>
+        <small>PHARMA QUEST</small>
+      </span>
+    </a>
+
+    <div class="header-progress" id="header-progress" hidden>
+      <div class="header-progress-copy">
+        <span id="header-progress-label">第 1 / 7 关</span>
+        <strong id="header-progress-name">靶点发现与验证</strong>
+      </div>
+      <div class="header-progress-track" aria-hidden="true">
+        <span id="header-progress-bar"></span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="切换音效，当前开启" title="切换音效">
+        <svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg>
+        <span id="sound-label">音效 开</span>
+      </button>
+      <button class="header-btn header-btn-solid" id="help-open" type="button" aria-label="玩法说明">
+        <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+        <span>玩法说明</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================ 首页 ============================ -->
+    <section class="screen screen-home" id="screen-home" data-screen="home" aria-labelledby="home-title">
+      <div class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>制药产业链 · 经营决策游戏</p>
+          <p class="hero-project">
+            <span>项目代号 CM-107</span>
+            <span class="hero-project-divider" aria-hidden="true"></span>
+            <span>中重度活动性类风湿关节炎</span>
+          </p>
+          <h1 id="home-title">一粒药的<br><span class="hero-emphasis">远征</span><span class="hero-dot">。</span></h1>
+          <p class="hero-lead">
+            从靶点发现到上市后药物警戒，7 大关卡、15 次抉择、3 种难度，一局约 25 分钟。你既是 CM-107 的项目总负责人，也是这家药企的经营者——科研、现金、公众期待与患者，都在你的选择里。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btn-start" type="button">
+              <span id="btn-start-label">开始闯关</span>
+              <svg class="icon btn-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+            <button class="btn btn-ghost" id="btn-rules" type="button">先看玩法</button>
+            <button class="btn btn-quiet" id="btn-new" type="button" hidden>重新开始项目</button>
+          </div>
+          <ul class="hero-facts" aria-label="游戏概览">
+            <li><strong>7</strong><span>道关卡</span></li>
+            <li><strong>15</strong><span>次抉择</span></li>
+            <li><strong>3</strong><span>种难度</span></li>
+            <li><strong>20</strong><span>种结局</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <article class="mission-card" aria-label="CM-107 项目档案预览">
+            <div class="mission-watermark" aria-hidden="true">药</div>
+            <div class="mission-top">
+              <span>PROJECT DOSSIER · 2026</span>
+              <span class="mission-status"><i aria-hidden="true"></i>待启动</span>
+            </div>
+            <div class="mission-head">
+              <div>
+                <span class="mission-kicker">项目代号</span>
+                <div class="mission-code">CM-107</div>
+              </div>
+              <span class="mission-badge">教学模拟</span>
+            </div>
+            <p class="mission-desc">口服选择性 JAK1 抑制剂<span>适应症 · 中重度活动性类风湿关节炎</span></p>
+            <div class="mission-route-label"><span>研发航线</span><span>7 STAGES / 15 DECISIONS / 20 ENDINGS</span></div>
+            <ol class="mission-route" id="hero-route"></ol>
+            <div class="mission-foot">
+              <div><small>起始预算</small><strong>8.5–12 亿</strong></div>
+              <div><small>管理回合</small><strong>6 轮</strong></div>
+              <div><small>通关目标</small><strong>获批 + 警戒</strong></div>
+            </div>
+          </article>
+          <div class="hero-sticker" aria-hidden="true">
+            <span>从分子</span>
+            <span>到患者</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-section" id="stages" aria-labelledby="stages-title">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>THE VALUE CHAIN</p>
+            <h2 id="stages-title">七关，走完一条完整产业链</h2>
+          </div>
+          <p class="section-lead">不是把知识切成碎片，而是在真实取舍里，看见每一步如何影响下一步。</p>
+        </header>
+        <div class="stage-grid" id="stage-grid"></div>
+      </section>
+
+      <section class="home-section mechanics-section" id="rules-overview" aria-labelledby="how-title">
+        <header class="section-head">
+          <div>
+            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>HOW IT WORKS</p>
+            <h2 id="how-title">没有标准答案，只有可解释的取舍</h2>
+          </div>
+          <p class="section-lead">结果不是运气。每项指标都会把你的决策记录下来，最后汇成一份 MAH 成长报告。</p>
+        </header>
+        <div class="mechanics-grid">
+          <article class="mechanic-card">
+            <span class="mechanic-no">01</span>
+            <h3>读情境，做研发决策</h3>
+            <p>每一关有四个研发方案。预算、周期、证据、科研、期待、信任、风险与患者价值，都会进入你的判断。</p>
+          </article>
+          <article class="mechanic-card">
+            <span class="mechanic-no">02</span>
+            <h3>经营公司，触发隐藏支线</h3>
+            <p>每关之后进入经营台：招募科研骨干、患者共研、特别项目或现金流操作。某些选择会打开 8 条隐藏支线——竞争对手、海外授权、现金危机与数据诱惑都会改写结局。</p>
+          </article>
+          <article class="mechanic-card mechanic-card-dark">
+            <span class="mechanic-no">03</span>
+            <h3>带着复盘走向结项</h3>
+            <p>八维评定、20 种结局、15 个决策点日志——报告会记住你怎样走到终点，也告诉你还可以怎么走；公司甚至会破产，或者被数据失格改写结局。</p>
+          </article>
+        </div>
+        <div class="score-strip">
+          <div class="score-strip-copy">
+            <p class="kicker"><span class="kicker-line" aria-hidden="true"></span>SCORING</p>
+            <h3>结项评定怎么算？</h3>
+            <p>八个维度加权，四舍五入到整数。开局可选<strong>轻松 / 标准 / 专家</strong>三种难度，各有起始资源与通关线；标准模式通关线为 <strong>72 分</strong>。所有难度的 S 级都要求标准审评获批且零过桥，专家模式还需达成三条极限路线之一。</p>
+          </div>
+          <ul class="weight-list" id="weight-list" aria-label="评分权重"></ul>
+        </div>
+      </section>
+
+      <section class="home-section home-closing-section" aria-label="开始游戏">
+        <div class="closing-band">
+          <div class="closing-copy">
+            <p class="kicker kicker-light"><span class="kicker-line" aria-hidden="true"></span>YOUR TURN</p>
+            <h2>好药，不只是做出来。<br>还要让对的人<em>用得上、用得安全</em>。</h2>
+          </div>
+          <div class="closing-action">
+            <p>董事会已经把 CM-107 交到你手里。第一笔钱，你准备怎么花？</p>
+            <button class="btn btn-lime btn-lg js-start" type="button">
+              接手 CM-107
+              <svg class="icon btn-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ 游戏 ============================ -->
+    <section class="screen screen-game" id="screen-game" data-screen="game" aria-label="游戏进行中" hidden>
+      <div class="game-shell">
+        <aside class="stage-rail" aria-label="研发航线">
+          <div class="rail-head">
+            <span class="kicker">研发航线</span>
+            <span class="rail-count" id="rail-count">1 / 7</span>
+          </div>
+          <ol class="stage-list" id="stage-list"></ol>
+          <div class="rail-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <p><strong>提示</strong>每个选择都有机会成本。点击已完成的关卡，可以回顾当时的判断。</p>
+          </div>
+        </aside>
+        <div class="game-main">
+          <div class="hud" id="hud" aria-label="项目指标"></div>
+          <div id="game-stage"></div>
+          <p class="key-hint">键盘也能玩：按 <kbd>1</kbd>–<kbd>5</kbd> 选择方案，按 <kbd>Enter</kbd> 继续。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 结项报告 ============================ -->
+    <section class="screen screen-report" id="screen-report" data-screen="report" aria-label="结项评定" hidden>
+      <div class="report-wrap" id="report-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 44 44" class="brand-glyph">
+            <g transform="rotate(-38 22 22)" fill="none" stroke="currentColor" stroke-width="2.7">
+              <rect x="8.5" y="15.3" width="27" height="13.4" rx="6.7"></rect>
+              <path d="M22 15.3v13.4"></path>
+            </g>
+          </svg>
+        </span>
+        <div><strong>一粒药的远征</strong><span>药链闯关 · 制药产业链决策游戏</span></div>
+      </div>
+      <p class="footer-disclaimer">
+        本游戏为教学模拟，项目、人物、数据与事件均为虚构，不构成医疗、监管或投资建议。真实的新药研发、用药与监管决策，请遵循适用法规与专业意见。
+      </p>
+      <p class="footer-meta">CM-107 · 离线可玩 · 无外部依赖</p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal-close" id="modal-close" type="button" aria-label="关闭弹窗">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这个游戏需要启用 JavaScript 才能运行。请在浏览器设置中允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
